@@ -101,9 +101,28 @@
   .musica.sonando{animation:girar 4s linear infinite}
   @keyframes girar{to{transform:rotate(360deg)}}
   .musica[hidden]{display:none}
+
+  /* pantalla inicial "abre tu regalo" */
+  .cerrado .stage, .cerrado .hint, .cerrado .escrito tspan{animation-play-state:paused}
+  .intro{
+    position:fixed; inset:0; z-index:30; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    background:linear-gradient(160deg,#f9e4e1,#efc6c4);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .intro.fuera{opacity:0; transform:scale(1.08); pointer-events:none}
+  .intro .regalo{font-size:4.5rem; animation:latir 1.6s ease-in-out infinite}
+  .intro h1{font-family:'Great Vibes',cursive; font-weight:400; font-size:2.6rem; color:#b0606f}
+  .intro p{font-size:1rem; letter-spacing:.5px}
 </style>
 </head>
-<body>
+<body class="cerrado">
+
+<div class="intro" id="intro" role="button" aria-label="Abrir regalo">
+  <div class="regalo">🎁</div>
+  <h1>Tienes un regalo, Mel</h1>
+  <p>Toca para abrirlo 💗</p>
+</div>
 
 <div class="stage">
 <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" aria-label="Ramo de tulipanes con tarjeta de cumpleaños">
@@ -290,10 +309,17 @@
     audio.paused ? tocar() : pausar();
   });
   // los navegadores no dejan sonar audio hasta que la persona toque la página
-  document.addEventListener('pointerdown', function primerToque(e){
-    if (e.target !== btnMusica && audio.paused) tocar();
-    document.removeEventListener('pointerdown', primerToque);
-  });
+  // Pantalla de regalo: el toque para abrirla arranca la música
+  const intro = document.getElementById('intro');
+  function abrirRegalo(){
+    tocar();
+    intro.classList.add('fuera');
+    document.body.classList.remove('cerrado');
+    setTimeout(() => intro.remove(), 900);
+  }
+  intro.addEventListener('click', abrirRegalo);
+  // por si el navegador sí deja sonar sin toque, intenta de una vez
+  audio.play().then(() => { btnMusica.classList.add('sonando'); abrirRegalo(); }).catch(() => {});
 
   document.getElementById('titulo').textContent = CONFIG.titulo;
   document.getElementById('mensaje').textContent = CONFIG.mensaje;
