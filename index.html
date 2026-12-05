@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños, Mel! 🌷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#f7dcd8; --bg2:#efc6c4; --ink:#8a4a5a; --gold:#c9a27a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Quicksand',sans-serif;
+    background:
+      radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.55), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(214,140,150,.25), transparent 60%),
+      linear-gradient(160deg,var(--bg1),var(--bg2));
+    min-height:100vh; overflow:hidden; color:var(--ink);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+  }
+  /* sombras suaves de hojas, como luz por una ventana */
+  body::before{
+    content:""; position:fixed; inset:-10%;
+    background:
+      radial-gradient(ellipse 120px 30px at 15% 20%, rgba(120,70,80,.07), transparent 70%),
+      radial-gradient(ellipse 160px 35px at 30% 10%, rgba(120,70,80,.06), transparent 70%),
+      radial-gradient(ellipse 140px 28px at 85% 25%, rgba(120,70,80,.06), transparent 70%);
+    transform:rotate(-20deg); pointer-events:none;
+  }
+  .stage{position:relative; width:min(92vw,460px); animation:entrar 1.4s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes entrar{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+  svg{width:100%; height:auto; display:block; filter:drop-shadow(0 18px 25px rgba(120,60,70,.25))}
+
+  .sway{transform-box:view-box; transform-origin:200px 345px; animation:mecer 6s ease-in-out infinite}
+  .sway.b{animation-duration:7s; animation-delay:-2s}
+  .sway.c{animation-duration:5.5s; animation-delay:-4s}
+  @keyframes mecer{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+
+  #tarjeta{cursor:pointer; transition:transform .3s}
+  #tarjeta:hover{transform:translateY(-3px)}
+  .escrito{font-family:'Great Vibes',cursive; fill:#9b5868}
+  .escrito tspan{opacity:0; animation:aparecer 1s ease forwards}
+  .escrito tspan:nth-child(1){animation-delay:1.3s}
+  .escrito tspan:nth-child(2){animation-delay:1.9s}
+  .escrito tspan:nth-child(3){animation-delay:2.6s}
+  @keyframes aparecer{to{opacity:1}}
+
+  .hint{
+    margin-top:14px; font-size:.95rem; letter-spacing:.5px; opacity:0;
+    animation:aparecer 1s 3.4s forwards, latir 2.4s 4.4s ease-in-out infinite;
+  }
+  @keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  /* pétalos cayendo */
+  .petalo{
+    position:fixed; top:-40px; width:18px; height:24px; pointer-events:none;
+    background:linear-gradient(135deg,#f9c3cf,#ec8fa6);
+    border-radius:80% 0 80% 0; opacity:.85;
+    animation:caer linear forwards;
+  }
+  @keyframes caer{
+    to{transform:translate(var(--dx),110vh) rotate(var(--rot)); opacity:.6}
+  }
+
+  /* carta */
+  .modal{
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(110,50,65,.25); backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity .4s; padding:20px; z-index:10;
+  }
+  .modal.abierta{opacity:1; pointer-events:auto}
+  .carta{
+    background:#fdf3ee; max-width:400px; width:100%; padding:34px 30px 28px;
+    border-radius:6px; position:relative; text-align:center;
+    box-shadow:0 20px 50px rgba(110,50,65,.3);
+    outline:1px solid var(--gold); outline-offset:-10px;
+    transform:translateY(20px) scale(.95); transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .modal.abierta .carta{transform:none}
+  .carta h2{font-family:'Great Vibes',cursive; font-weight:400; font-size:2.6rem; color:#b0606f; margin-bottom:12px}
+  .carta p{font-family:'Dancing Script',cursive; font-size:1.35rem; line-height:1.5; color:#7a4553; white-space:pre-line}
+  .carta .firma{margin-top:16px; font-size:1.25rem; text-align:right}
+  .carta button{
+    margin-top:22px; border:none; background:#e8a0b0; color:#fff; font-family:'Quicksand',sans-serif;
+    padding:9px 22px; border-radius:30px; font-size:.95rem; cursor:pointer;
+  }
+  .carta button:hover{background:#d9879a}
+
+  /* botón de música */
+  .musica{
+    position:fixed; top:16px; right:16px; z-index:20;
+    width:48px; height:48px; border-radius:50%; border:1px solid var(--gold);
+    background:rgba(253,243,238,.85); color:#b0606f; font-size:1.3rem;
+    cursor:pointer; box-shadow:0 6px 16px rgba(120,60,70,.2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .musica.sonando{animation:girar 4s linear infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .musica[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div class="stage">
+<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" aria-label="Ramo de tulipanes con tarjeta de cumpleaños">
+  <defs>
+    <linearGradient id="rosa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8b4c4"/><stop offset="1" stop-color="#e2738f"/>
+    </linearGradient>
+    <linearGradient id="rosaClaro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbd0da"/><stop offset="1" stop-color="#f093aa"/>
+    </linearGradient>
+    <linearGradient id="blanco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf6"/><stop offset="1" stop-color="#efd2cb"/>
+    </linearGradient>
+    <linearGradient id="blancoOsc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e6e0"/><stop offset="1" stop-color="#e3bdb5"/>
+    </linearGradient>
+    <linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fa86a"/><stop offset="1" stop-color="#3f6b3a"/>
+    </linearGradient>
+    <linearGradient id="papel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe0e2"/><stop offset="1" stop-color="#f0bcc3"/>
+    </linearGradient>
+    <linearGradient id="papelAtras" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6cfd4"/><stop offset="1" stop-color="#e9aab4"/>
+    </linearGradient>
+    <linearGradient id="saten" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6c2cc"/><stop offset=".5" stop-color="#e59bab"/><stop offset="1" stop-color="#f4bcc7"/>
+    </linearGradient>
+    <linearGradient id="carton" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf5f0"/><stop offset="1" stop-color="#f6e4dc"/>
+    </linearGradient>
+
+    <!-- tulipán: centrado en 0,0 -->
+    <g id="tulipanRosa">
+      <path d="M0,-30 C15,-28 21,-9 19,8 C17,21 9,27 0,27 C-9,27 -17,21 -19,8 C-21,-9 -15,-28 0,-30Z" fill="url(#rosaClaro)"/>
+      <path d="M-21,-16 C-8,-24 5,-11 5,6 C5,21 -3,28 -10,27 C-19,25 -25,12 -23,-3Z" fill="url(#rosa)"/>
+      <path d="M21,-16 C8,-24 -5,-11 -5,6 C-5,21 3,28 10,27 C19,25 25,12 23,-3Z" fill="url(#rosa)" opacity=".95"/>
+      <path d="M-12,-8 C-8,4 -6,14 -6,22" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="tulipanBlanco">
+      <path d="M0,-30 C15,-28 21,-9 19,8 C17,21 9,27 0,27 C-9,27 -17,21 -19,8 C-21,-9 -15,-28 0,-30Z" fill="url(#blancoOsc)"/>
+      <path d="M-21,-16 C-8,-24 5,-11 5,6 C5,21 -3,28 -10,27 C-19,25 -25,12 -23,-3Z" fill="url(#blanco)"/>
+      <path d="M21,-16 C8,-24 -5,-11 -5,6 C-5,21 3,28 10,27 C19,25 25,12 23,-3Z" fill="url(#blanco)" opacity=".97"/>
+      <path d="M-12,-8 C-8,4 -6,14 -6,22" stroke="#e8b9b0" stroke-opacity=".6" stroke-width="1.2" fill="none"/>
+    </g>
+  </defs>
+
+  <!-- garabatos de fondo -->
+  <g stroke="#c98b97" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7">
+    <path d="M352,90 c-6,-10 -20,-4 -12,8 l12,12 l12,-12 c8,-12 -6,-18 -12,-8z"/>
+    <path d="M40,400 c-4,-7 -14,-3 -9,5 l9,9 l9,-9 c5,-8 -5,-12 -9,-5z"/>
+    <path d="M60,70 l4,-14 M48,78 l-12,-6 M72,74 l10,-8"/>
+    <path d="M345,330 l14,-3 M342,345 l12,6 M335,355 l4,12"/>
+    <path d="M30,300 l4,10 l10,4 l-10,4 l-4,10 l-4,-10 l-10,-4 l10,-4z"/>
+    <path d="M368,270 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3z"/>
+  </g>
+
+  <!-- papel de atrás -->
+  <path d="M28,195 Q110,118 200,132 Q290,112 372,190 L300,365 L100,365 Z" fill="url(#papelAtras)" stroke="#d9b08a" stroke-width="1.5"/>
+
+  <!-- hojas -->
+  <g class="sway c">
+    <path d="M178,330 Q120,250 62,150 Q150,200 190,320Z" fill="url(#hoja)"/>
+    <path d="M222,330 Q280,250 345,148 Q250,205 210,320Z" fill="url(#hoja)"/>
+    <path d="M190,330 Q170,230 150,175 Q200,240 202,330Z" fill="#5d8a4f"/>
+    <path d="M210,330 Q240,230 268,190 Q228,250 200,330Z" fill="#6c9a5a"/>
+  </g>
+
+  <!-- tallos -->
+  <g stroke="#5e8a4c" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M128,190 Q160,270 196,345"/>
+    <path d="M176,152 Q185,250 198,345"/>
+    <path d="M226,148 Q215,250 202,345"/>
+    <path d="M272,185 Q240,270 204,345"/>
+    <path d="M200,192 Q200,270 200,345"/>
+    <path d="M102,232 Q150,290 194,345"/>
+    <path d="M300,228 Q250,290 206,345"/>
+    <path d="M158,225 Q180,290 198,345"/>
+    <path d="M244,222 Q220,290 202,345"/>
+  </g>
+
+  <!-- tulipanes -->
+  <g class="sway"><use href="#tulipanBlanco" transform="translate(176,128) rotate(-6)"/></g>
+  <g class="sway b"><use href="#tulipanRosa" transform="translate(226,122) rotate(5)"/></g>
+  <g class="sway c"><use href="#tulipanRosa" transform="translate(126,166) rotate(-16) scale(.95)"/></g>
+  <g class="sway"><use href="#tulipanBlanco" transform="translate(274,162) rotate(15) scale(.95)"/></g>
+  <g class="sway b"><use href="#tulipanRosa" transform="translate(200,168) scale(1.02)"/></g>
+  <g class="sway c"><use href="#tulipanBlanco" transform="translate(100,212) rotate(-24) scale(.85)"/></g>
+  <g class="sway"><use href="#tulipanRosa" transform="translate(302,208) rotate(22) scale(.88)"/></g>
+  <g class="sway b"><use href="#tulipanRosa" transform="translate(156,204) rotate(-8) scale(.9)"/></g>
+  <g class="sway c"><use href="#tulipanBlanco" transform="translate(246,200) rotate(9) scale(.9)"/></g>
+
+  <!-- hojas delanteras -->
+  <path d="M190,300 Q150,250 128,230 Q175,250 198,300Z" fill="#6f9c5c"/>
+  <path d="M212,300 Q250,250 275,232 Q228,252 204,300Z" fill="#5f8c4f"/>
+
+  <!-- papel delantero -->
+  <path d="M52,232 Q128,258 205,246 L218,432 Q140,410 52,232Z" fill="url(#papel)" opacity=".96" stroke="#d1a57c" stroke-width="1.8"/>
+  <path d="M348,232 Q272,258 195,250 L182,432 Q262,410 348,232Z" fill="url(#papel)" opacity=".93" stroke="#d1a57c" stroke-width="1.8"/>
+  <path d="M90,262 Q150,330 196,420" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none"/>
+
+  <!-- tarjeta -->
+  <g id="tarjeta" role="button" aria-label="Abrir carta">
+    <g transform="rotate(-3 200 320)">
+      <rect x="102" y="250" width="196" height="146" rx="5" fill="url(#carton)" stroke="#e7cfc3"/>
+      <rect x="110" y="258" width="180" height="130" rx="3" fill="none" stroke="#c9a27a" stroke-width=".9" stroke-dasharray="2 2"/>
+      <!-- tulipán dibujado a línea en la esquina -->
+      <g stroke="#c9a27a" stroke-width=".9" fill="none" stroke-linecap="round">
+        <path d="M268,386 Q266,360 270,340"/>
+        <path d="M262,330 q8,-10 16,0 q0,12 -8,14 q-8,-2 -8,-14z"/>
+        <path d="M266,328 l4,6 l4,-6"/>
+        <path d="M268,375 q-14,-6 -20,-20 q14,6 20,18"/>
+        <path d="M269,380 q12,-4 16,-14 q-12,4 -16,12"/>
+      </g>
+      <!-- pequeños corazones -->
+      <path d="M128,282 c-2,-3 -6,-1 -4,2 l4,4 l4,-4 c2,-3 -2,-5 -4,-2z" fill="#e49aaa"/>
+      <path d="M262,272 c-2,-3 -6,-1 -4,2 l4,4 l4,-4 c2,-3 -2,-5 -4,-2z" fill="#e49aaa"/>
+      <text class="escrito" text-anchor="middle">
+        <tspan x="196" y="296" font-size="25">¡Feliz</tspan>
+        <tspan x="196" y="327" font-size="29">Cumpleaños,</tspan>
+        <tspan x="192" y="368" font-size="40">Mel!</tspan>
+      </text>
+    </g>
+    <!-- pinza -->
+    <rect x="192" y="232" width="13" height="34" rx="2" fill="#d4a777" stroke="#b78a5c"/>
+    <rect x="192" y="246" width="13" height="4" fill="#b78a5c" opacity=".7"/>
+  </g>
+
+  <!-- moño -->
+  <g>
+    <path d="M196,436 L160,505 L172,498 L178,512 L205,440Z" fill="url(#saten)" stroke="#d88a9c" stroke-width="1"/>
+    <path d="M204,436 L240,505 L228,498 L222,512 L195,440Z" fill="url(#saten)" stroke="#d88a9c" stroke-width="1"/>
+    <path d="M200,432 C166,398 118,402 124,432 C120,462 168,466 200,432Z" fill="url(#saten)" stroke="#d88a9c" stroke-width="1.2"/>
+    <path d="M200,432 C234,398 282,402 276,432 C280,462 232,466 200,432Z" fill="url(#saten)" stroke="#d88a9c" stroke-width="1.2"/>
+    <path d="M150,420 Q170,428 192,432" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+    <path d="M250,420 Q230,428 208,432" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+    <ellipse cx="200" cy="433" rx="13" ry="11" fill="#e7a2b2" stroke="#d88a9c"/>
+  </g>
+</svg>
+</div>
+
+<p class="hint">Toca la tarjeta 💌</p>
+
+<button class="musica" id="musica" aria-label="Música" title="Música">🎵</button>
+<audio id="cancion" loop preload="auto"></audio>
+
+<div class="modal" id="modal">
+  <div class="carta">
+    <h2 id="titulo"></h2>
+    <p id="mensaje"></p>
+    <p class="firma" id="firma"></p>
+    <button id="cerrar">Cerrar 🌷</button>
+  </div>
+</div>
+
+<script>
+  /* ====== Edita aquí ====== */
+  const CONFIG = {
+    titulo: "Para Mel",
+    mensaje: "Hoy celebro que existes.\nQue este nuevo año te traiga tantas cosas bonitas como tulipanes tiene este ramo, y muchas más.\n¡Feliz cumpleaños!",
+    firma: "Con cariño, Brainy",
+    musica: "audio/mananitas.mp3",   // sube el MP3 a la carpeta audio/
+    volumen: 0.6
+  };
+  /* ======================== */
+
+  // ---- Música ----
+  const audio = document.getElementById('cancion');
+  const btnMusica = document.getElementById('musica');
+  audio.src = CONFIG.musica;
+  audio.volume = CONFIG.volumen;
+  audio.addEventListener('error', () => { btnMusica.hidden = true; }); // si no hay archivo, se oculta el botón
+
+  function tocar(){
+    audio.play().then(() => {
+      btnMusica.textContent = '🎵'; btnMusica.classList.add('sonando');
+    }).catch(() => {});
+  }
+  function pausar(){
+    audio.pause(); btnMusica.textContent = '🔇'; btnMusica.classList.remove('sonando');
+  }
+  btnMusica.addEventListener('click', e => {
+    e.stopPropagation();
+    audio.paused ? tocar() : pausar();
+  });
+  // los navegadores no dejan sonar audio hasta que la persona toque la página
+  document.addEventListener('pointerdown', function primerToque(e){
+    if (e.target !== btnMusica && audio.paused) tocar();
+    document.removeEventListener('pointerdown', primerToque);
+  });
+
+  document.getElementById('titulo').textContent = CONFIG.titulo;
+  document.getElementById('mensaje').textContent = CONFIG.mensaje;
+  document.getElementById('firma').textContent = CONFIG.firma;
+
+  const modal = document.getElementById('modal');
+  document.getElementById('tarjeta').addEventListener('click', () => {
+    modal.classList.add('abierta');
+    for (let i = 0; i < 25; i++) setTimeout(petalo, i * 60);
+  });
+  document.getElementById('cerrar').addEventListener('click', () => modal.classList.remove('abierta'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('abierta'); });
+
+  function petalo(){
+    const p = document.createElement('div');
+    p.className = 'petalo';
+    const s = 0.6 + Math.random() * 0.8;
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = 18 * s + 'px';
+    p.style.height = 24 * s + 'px';
+    p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    p.style.animationDuration = (6 + Math.random() * 6) + 's';
+    document.body.appendChild(p);
+    p.addEventListener('animationend', () => p.remove());
+  }
+  setInterval(petalo, 700);
+  for (let i = 0; i < 6; i++) setTimeout(petalo, i * 300);
+</script>
+</body>
+</html>
