@@ -267,7 +267,7 @@
 <p class="hint">Toca la tarjeta 💌</p>
 
 <button class="musica" id="musica" aria-label="Música" title="Música">🎵</button>
-<audio id="cancion" loop preload="auto"></audio>
+<audio id="cancion" preload="auto"></audio>
 
 <div class="modal" id="modal">
   <div class="carta">
@@ -285,7 +285,8 @@
     mensaje: "Hoy celebro que existes.\nQue este nuevo año te traiga tantas cosas bonitas como tulipanes tiene este ramo, y muchas más.\n¡Feliz cumpleaños!",
     firma: "Con cariño, Brainy",
     musica: "audio/mananitas.mp3",   // sube el MP3 a la carpeta audio/
-    volumen: 0.6
+    volumen: 0.6,
+    inicio: 0   // segundo donde empieza "Estas son las mañanitas" (ej. 1:25 = 85)
   };
   /* ======================== */
 
@@ -294,6 +295,9 @@
   const btnMusica = document.getElementById('musica');
   audio.src = CONFIG.musica;
   audio.volume = CONFIG.volumen;
+  // empieza en la mejor parte y al terminar vuelve a esa misma parte
+  audio.addEventListener('loadedmetadata', () => { audio.currentTime = CONFIG.inicio; });
+  audio.addEventListener('ended', () => { audio.currentTime = CONFIG.inicio; audio.play(); });
   audio.addEventListener('error', () => { btnMusica.hidden = true; }); // si no hay archivo, se oculta el botón
 
   function tocar(){
